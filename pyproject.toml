@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "playwright-security-scanner"
+version = "0.1.0"
+description = "Automated security test suite using Playwright and pytest for web application scanning"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.11"
+authors = [
+    {name = "Reginald Baraza", email = "reginaldbaraza-code@users.noreply.github.com"},
+]
+keywords = ["security", "playwright", "testing", "owasp", "qa"]
+dependencies = [
+    "playwright>=1.40",
+    "flask>=3.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4",
+    "pytest-cov>=4.1",
+    "pytest-html>=4.1",
+    "ruff>=0.1",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
